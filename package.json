@@ -2,6 +2,7 @@
   "name": "diana",
   "version": "1.4.1",
   "private": true,
+  "license": "MIT",
   "scripts": {
     "dev": "vite dev",
     "host": "vite dev --host",
