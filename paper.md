@@ -9,26 +9,30 @@ tags:
   - webR
 authors:
   - name: Wytamma Wirth
-    affiliation: 1
+    affiliation: [1, 2]
   - name: Alexandra L. Krause
     affiliation: 1
   - name: Adrianna M. Turner
     affiliation: 1
   - name: Louise Judd
-    affiliation: 1
+    affiliation: [1, 2]
   - name: Glen P. Carter
     affiliation: 1
   - name: Ryan R. Wick
-    affiliation: 1
+    affiliation: [1, 2]
   - name: Ian R. Monk
     affiliation: 1
   - name: Timothy P. Stinear
-    affiliation: 1
+    affiliation: [1, 2]
   - name: Torsten Seemann
-    affiliation: 1
+    affiliation: [1, 2, 3]
 affiliations:
-  - name: Department of Microbiology and Immunology, The University of Melbourne at the Peter Doherty Institute for Infection and Immunity, Melbourne, Victoria, Australia
+  - name: Department of Microbiology and Immunology, University of Melbourne, at the Peter Doherty Institute for Infection and Immunity, Victoria, Australia
     index: 1
+  - name: Department of Microbiology and Immunology, University of Melbourne, at the Peter Doherty Institute for Infection and Immunity, Victoria, Australia
+    index: 2
+  - name: Microbiological Diagnostic Unit Public Health Laboratory, The Peter Doherty Institute for Immunity & Infection, at the University of Melbourne, Parkville, Victoria, Australia
+    index: 3
 date: 3 December 2026
 bibliography: paper.bib
 ---
@@ -47,9 +51,10 @@ or environmental persistence.
 data. It was developed alongside our Nanopore-based TraDIS pipeline [@krause2025] and
 is the analysis platform used in that study. Diana is a fully static web application
 built with SvelteKit and WebAssembly (Wasm): there is no server-side component, and
-all computation — including differential gene essentiality testing with edgeR
-[@robinson2010edger] — runs in the browser through webR [@webr]. Insertion tracks and
-annotations are rendered with IGV.js [@igvjs], and summary figures with Plotly.
+all computation, i.e. genomic indexing with samtools, bgzip, and tabix and differential 
+gene essentiality testing with edgeR [@robinson2010edger], runs in the browser 
+through biowasm [@biowasm] and webR [@webr]. Insertion tracks and annotations are rendered 
+with IGV.js [@igvjs], and summary figures with Plotly.
 
 Users drag insertion counts (WIG or plot format), genome annotations (GenBank or
 GFF3), and optionally a reference sequence (FASTA) onto the application. Files are
@@ -97,10 +102,9 @@ system, runtime dependencies, and enough local resources to hold the data.
 Diana differs in delivery rather than in statistics. It exposes the same edgeR-based
 essentiality test through a browser interface reachable at a URL. To our knowledge, no
 other TIS analysis tool runs entirely client-side in a browser. Rather than
-reimplementing genomics algorithms in JavaScript, Diana composes existing tools —
-webR [@webr], IGV.js [@igvjs], Plotly, and biowasm [@biowasm] — and contributes the
-integration layer, the file parsers, and the analysis views that make them a coherent
-application for TIS data.
+reimplementing genomics algorithms in JavaScript, Diana composes existing tools and 
+contributes the integration layer, the file parsers, and the analysis views that make 
+them a coherent application for TIS data [@webr, @igvjs, @biowasm].
 
 # Software design
 
